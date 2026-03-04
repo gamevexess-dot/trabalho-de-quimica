@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Informação - Etanol</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent-yellow: #fbbf24;
+            --accent-blue: #38bdf8;
+            --white: #ffffff;
+            --error: #ef4444;
+        }
+
+        * { box-sizing: border-box; }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            overflow: hidden; /* Evita scroll na tela toda */
+        }
+
+        /* --- TELA DE LOGIN --- */
+        #login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .login-card h2 { color: var(--accent-yellow); margin-bottom: 30px; }
+
+        .input-group { margin-bottom: 20px; text-align: left; }
+
+        .input-group label { display: block; color: var(--white); margin-bottom: 8px; font-size: 14px; }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: #334155;
+            color: white;
+            outline: none;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-yellow);
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover { background: #f59e0b; }
+
+        #error-msg { color: var(--error); font-size: 14px; margin-top: 15px; display: none; }
+
+        /* --- TELA DO CARTAZ (TELA CHEIA) --- */
+        #poster-screen {
+            display: none; /* Escondido inicialmente */
+            height: 100vh;
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .header {
+            background: var(--accent-yellow);
+            height: 15vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 50px;
+            color: #000;
+        }
+
+        .header h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 3rem); text-transform: uppercase; letter-spacing: 4px; }
+
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .main-info {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-prevention {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #1e293b;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid var(--accent-blue);
+            border-radius: 20px;
+            padding: 25px;
+            flex: 1;
+        }
+
+        .info-card h2 { color: var(--accent-yellow); margin-top: 0; font-size: 1.5rem; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+
+        .info-card ul { list-style: none; padding: 0; font-size: 1.2rem; line-height: 2; color: var(--white); }
+
+        .info-card li::before { content: "• "; color: var(--accent-blue); font-weight: bold; }
+
+        .prev-item { text-align: center; font-weight: bold; font-size: 1.1rem; }
+
+        .prev-icon { font-size: 2.5rem; display: block; margin-bottom: 5px; }
+
+        .footer-bar {
+            background: rgba(0,0,0,0.4);
+            height: 6vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-yellow);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-card">
+            <h2>ÁREA RESTRITA</h2>
+            <div class="input-group">
+                <label>Usuário</label>
+                <input type="text" id="username" placeholder="Digite seu nome">
+            </div>
+            <div class="input-group">
+                <label>Senha</label>
+                <input type="password" id="password" placeholder="Digite a senha">
+            </div>
+            <button class="btn-login" onclick="checkLogin()">ACESSAR SISTEMA</button>
+            <p id="error-msg">Usuário ou senha incorretos!</p>
+        </div>
+    </div>
+
+    <div id="poster-screen">
+        <div class="header">
+            <div>
+                <h1>ETANOL</h1>
+                <span style="font-weight: bold;">CIÊNCIA E SAÚDE NO CORPO HUMANO</span>
+            </div>
+            <div style="font-size: 50px;">🔬</div>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="main-info">
+                <div class="info-card">
+                    <h2>🧠 EFEITOS A CURTO PRAZO</h2>
+                    <ul>
+                        <li>Euforia e desinibição</li>
+                        <li>Diminuição drástica dos reflexos</li>
+                        <li>Dificuldade de coordenação motora</li>
+                        <li>Fala arrastada e confusão</li>
+                        <li>Sonolência e fadiga</li>
+                        <li>Náuseas e vômitos</li>
+                    </ul>
+                </div>
+
+                <div class="info-card" style="border-color: var(--accent-yellow);">
+                    <h2>📉 CONSEQUÊNCIAS A LONGO PRAZO</h2>
+                    <ul>
+                        <li>Esteatose Hepática (Gordura no fígado)</li>
+                        <li>Hepatite Alcoólica Grave</li>
+                        <li>Cirrose Hepática (Cicatrizes)</li>
+                        <li>Insuficiência Hepática Crônica</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="side-prevention">
+                <h2 style="text-align: center; color: var(--bg-dark); margin-top: 0;">AÇÕES DE PREVENÇÃO</h2>
+                
+                <div class="prev-item"><span class="prev-icon">💧</span>Beber água intercalada</div>
+                <div class="prev-item"><span class="prev-icon">🥗</span>Se alimentar antes de beber</div>
+                <div class="prev-item"><span class="prev-icon">🚫</span>Limitar a quantidade diária</div>
+                <div class="prev-item"><span class="prev-icon">🚗</span>Se beber, não dirija</div>
+                
+                <p style="text-align: center; font-size: 12px; color: #64748b;">Informativo de Saúde Pública © 2024</p>
+            </div>
+        </div>
+
+        <div class="footer-bar">
+            A PREVENÇÃO É O MELHOR REMÉDIO. PROTEJA SUA SAÚDE!
+        </div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const error = document.getElementById('error-msg');
+
+            if (user === 'Michael' && pass === '123') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('poster-screen').style.display = 'flex';
+            } else {
+                error.style.display = 'block';
+                // Limpa campos
+                document.getElementById('password').value = '';
+            }
+        }
+
+        // Permite dar Enter para logar
+        document.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkLogin();
+            }
+        });
+    </script>
+</body>
+</html>
